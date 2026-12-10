@@ -1,0 +1,26 @@
+---
+/** Page opener: avatar, name, role and a line of context. Slot = intro text. */
+interface Props {
+  name: string;
+  role?: string;
+  affiliation?: string;
+  avatar?: string;
+}
+const { name, role, affiliation, avatar } = Astro.props;
+---
+<header class="py-20 sm:py-28">
+  {avatar && (
+    <img src={avatar} alt="" width="72" height="72" class="mb-8 size-18 rounded-full object-cover grayscale" />
+  )}
+  <h1 class="font-serif text-5xl font-medium leading-[1.05] tracking-tight sm:text-6xl">{name}</h1>
+  {(role || affiliation) && (
+    <p class="mt-4 text-lg text-muted">
+      {role}{role && affiliation && <span class="mx-2 text-line">/</span>}{affiliation}
+    </p>
+  )}
+  {Astro.slots.has("default") && (
+    <div class="mt-8 max-w-prose font-serif text-xl leading-relaxed">
+      <slot />
+    </div>
+  )}
+</header>

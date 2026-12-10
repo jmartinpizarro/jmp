@@ -1,0 +1,29 @@
+---
+/** Plain list of external links: label on the left, handle on the right. */
+interface Link {
+  label: string;
+  href: string;
+  handle?: string;
+}
+interface Props {
+  links: Link[];
+}
+const { links } = Astro.props;
+const isExternal = (href: string) => /^https?:\/\//.test(href);
+---
+<ul class="divide-y divide-line border-y border-line">
+  {links.map(({ label, href, handle }) => (
+    <li>
+      <a
+        href={href}
+        {...(isExternal(href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+        class="group flex items-baseline justify-between gap-4 py-4 transition-colors hover:text-accent"
+      >
+        <span class="font-medium">{label}</span>
+        <span class="font-mono text-sm text-muted group-hover:text-accent">
+          {handle ?? ""} <span aria-hidden="true">↗</span>
+        </span>
+      </a>
+    </li>
+  ))}
+</ul>

@@ -1,0 +1,127 @@
+/*
+ * @jmp/ui — design tokens & base styles.
+ *
+ * Usage (in the consuming app's global CSS):
+ *   @import "tailwindcss";
+ *   @import "@jmp/ui/theme.css";
+ */
+
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/newsreader";
+@import "@fontsource-variable/jetbrains-mono";
+
+/* Let Tailwind scan the library's components for class names. */
+@source "../components";
+
+/* ── Raw palette: light & dark ───────────────────────────── */
+:root {
+  --jmp-paper: #faf9f5;
+  --jmp-surface: #f2f0e8;
+  --jmp-ink: #1c1b18;
+  --jmp-muted: #6b6960;
+  --jmp-line: #e3e0d5;
+  --jmp-accent: #b4532a;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --jmp-paper: #161614;
+    --jmp-surface: #1f1e1b;
+    --jmp-ink: #ecebe6;
+    --jmp-muted: #9d9b92;
+    --jmp-line: #2e2d29;
+    --jmp-accent: #e0865c;
+    color-scheme: dark;
+  }
+}
+
+/* ── Tailwind tokens ─────────────────────────────────────── */
+@theme inline {
+  --color-paper: var(--jmp-paper);
+  --color-surface: var(--jmp-surface);
+  --color-ink: var(--jmp-ink);
+  --color-muted: var(--jmp-muted);
+  --color-line: var(--jmp-line);
+  --color-accent: var(--jmp-accent);
+}
+
+@theme {
+  --font-serif: "Newsreader Variable", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --container-prose: 40rem;
+  --container-page: 64rem;
+}
+
+/* ── Base ────────────────────────────────────────────────── */
+@layer base {
+  html {
+    @apply bg-paper text-ink font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    @apply bg-accent text-paper;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+}
+
+/* ── Long-form text (used by <Prose>) ────────────────────── */
+@layer components {
+  .jmp-prose {
+    @apply font-serif text-[1.1875rem] leading-[1.7] text-ink;
+
+    & > * + * { @apply mt-6; }
+
+    & h2 { @apply mt-14 font-serif text-3xl font-medium leading-tight tracking-tight; }
+    & h3 { @apply mt-10 font-sans text-lg font-semibold tracking-tight; }
+    & h2 + *, & h3 + * { @apply mt-3; }
+
+    & a {
+      @apply text-ink underline decoration-line decoration-1 underline-offset-4 transition-colors;
+      &:hover { @apply decoration-accent; }
+    }
+
+    & strong { @apply font-semibold; }
+
+    & ul { @apply list-disc pl-6; }
+    & ol { @apply list-decimal pl-6; }
+    & li + li { @apply mt-2; }
+    & li::marker { @apply text-muted; }
+
+    & blockquote {
+      @apply border-l-2 border-accent pl-6 italic text-muted;
+    }
+
+    & hr { @apply my-12 border-line; }
+
+    & :not(pre) > code {
+      @apply rounded bg-surface px-1.5 py-0.5 font-mono text-[0.85em];
+    }
+
+    & pre {
+      @apply overflow-x-auto rounded-md border border-line p-5 font-mono text-sm leading-relaxed;
+    }
+
+    & img, & figure { @apply my-10; }
+    & figcaption { @apply mt-3 font-sans text-sm text-muted; }
+
+    & table { @apply w-full border-collapse font-sans text-sm; }
+    & th { @apply border-b border-ink py-2 text-left font-semibold; }
+    & td { @apply border-b border-line py-2; }
+  }
+}
+
+/* ── Shiki dual themes (light / dark) ────────────────────── */
+@media (prefers-color-scheme: dark) {
+  .astro-code,
+  .astro-code span {
+    color: var(--shiki-dark) !important;
+    background-color: var(--shiki-dark-bg) !important;
+  }
+}

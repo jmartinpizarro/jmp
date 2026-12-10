@@ -1,0 +1,21 @@
+---
+/** Row in a list of posts. */
+interface Props {
+  title: string;
+  href: string;
+  date: Date;
+  description?: string;
+  locale?: string;
+}
+const { title, href, date, description, locale = "en-US" } = Astro.props;
+const formatted = date.toLocaleDateString(locale, { year: "numeric", month: "short", day: "numeric" });
+---
+<article class="border-b border-line">
+  <a href={href} class="group grid gap-1 py-6 sm:grid-cols-[8rem_1fr] sm:gap-8">
+    <time datetime={date.toISOString()} class="font-mono text-xs uppercase tracking-wider text-muted sm:pt-2">{formatted}</time>
+    <div>
+      <h3 class="font-serif text-2xl font-medium tracking-tight group-hover:text-accent">{title}</h3>
+      {description && <p class="mt-2 leading-relaxed text-muted">{description}</p>}
+    </div>
+  </a>
+</article>

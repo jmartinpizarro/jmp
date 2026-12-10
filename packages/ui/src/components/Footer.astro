@@ -1,0 +1,13 @@
+---
+interface Props {
+  author: string;
+  year?: number;
+}
+const { author, year = new Date().getFullYear() } = Astro.props;
+---
+<footer class="border-t border-line py-10 font-mono text-xs text-muted">
+  <div class="flex items-center justify-between gap-4">
+    <p>© {year} {author}</p>
+    <slot><span aria-hidden="true">∑</span></slot>
+  </div>
+</footer>

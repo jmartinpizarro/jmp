@@ -1,0 +1,17 @@
+---
+/** A titled block of content, separated by a hairline rule. */
+interface Props {
+  title: string;
+  id?: string;
+  eyebrow?: string;
+  class?: string;
+}
+const { title, id, eyebrow, class: className } = Astro.props;
+---
+<section id={id} class:list={["border-t border-line pt-8 pb-16", className]}>
+  <header class="mb-10">
+    {eyebrow && <p class="mb-2 font-mono text-xs uppercase tracking-widest text-muted">{eyebrow}</p>}
+    <h2 class="font-serif text-3xl font-medium tracking-tight">{title}</h2>
+  </header>
+  <slot />
+</section>

@@ -1,0 +1,15 @@
+---
+import Tag from "./Tag.astro";
+
+interface Props {
+  tags: string[];
+  label?: string;
+  class?: string;
+}
+const { tags, label = "Tags", class: className } = Astro.props;
+---
+{tags.length > 0 && (
+  <ul aria-label={label} class:list={["flex flex-wrap gap-1.5", className]}>
+    {tags.map((t) => <li><Tag>{t}</Tag></li>)}
+  </ul>
+)}

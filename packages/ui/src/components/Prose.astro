@@ -1,0 +1,10 @@
+---
+/** Wrap rendered Markdown / MDX to give it editorial typography. */
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+<div class:list={["jmp-prose", className]}>
+  <slot />
+</div>

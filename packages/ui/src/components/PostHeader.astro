@@ -1,0 +1,20 @@
+---
+/** Title block for an article. */
+interface Props {
+  title: string;
+  date: Date;
+  description?: string;
+  readingTime?: number;
+  locale?: string;
+}
+const { title, date, description, readingTime, locale = "en-US" } = Astro.props;
+const formatted = date.toLocaleDateString(locale, { year: "numeric", month: "long", day: "numeric" });
+---
+<header class="pt-20 pb-12">
+  <p class="font-mono text-xs uppercase tracking-widest text-muted">
+    <time datetime={date.toISOString()}>{formatted}</time>
+    {readingTime && <span> · {readingTime} min</span>}
+  </p>
+  <h1 class="mt-5 font-serif text-4xl font-medium leading-[1.1] tracking-tight text-balance sm:text-5xl">{title}</h1>
+  {description && <p class="mt-6 font-serif text-xl leading-relaxed text-muted text-pretty">{description}</p>}
+</header>
