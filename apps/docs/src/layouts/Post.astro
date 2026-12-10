@@ -1,0 +1,17 @@
+---
+import Base from "./Base.astro";
+import { Container, PostHeader, Prose } from "@jmp/ui";
+
+const { frontmatter } = Astro.props;
+---
+<Base title={frontmatter.title} description={frontmatter.description}>
+  <Container width="prose" as="article" class="px-0 pb-24">
+    <PostHeader
+      title={frontmatter.title}
+      date={new Date(frontmatter.date)}
+      description={frontmatter.description}
+      readingTime={frontmatter.readingTime}
+    />
+    <Prose><slot /></Prose>
+  </Container>
+</Base>

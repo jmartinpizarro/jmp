@@ -1,0 +1,29 @@
+---
+import "../styles/global.css";
+import { Container, Footer } from "@jmp/ui";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+  </head>
+  <body>
+    <Container as="main">
+      <nav class="flex gap-6 pt-8 font-mono text-xs uppercase tracking-widest text-muted">
+        <a href="/" class="hover:text-ink">Components</a>
+        <a href="/posts/hello-world" class="hover:text-ink">Sample post</a>
+      </nav>
+      <slot />
+      <Footer author="Javier Martín" />
+    </Container>
+  </body>
+</html>

@@ -1,0 +1,53 @@
+---
+import Base from "../layouts/Base.astro";
+import { Hero, Section, ExperienceItem, ProjectCard, LinkList, PostCard, TagList, Callout } from "@jmp/ui";
+---
+<Base title="@jmp/ui — components">
+  <Hero name="Javier Martín" role="AI Developer" affiliation="CS and Engineering @uc3m" avatar="https://github.com/jmartinpizarro.png">
+    <p>A small, quiet component library for my portfolio and writing. Astro, Tailwind CSS v4, zero client JavaScript.</p>
+  </Hero>
+
+  <Section title="Experience" eyebrow="ExperienceItem">
+    <div class="divide-y divide-line">
+      <ExperienceItem start="Jan 2026" role="AI Developer" org="Company" tags={["GCP", "FastAPI", "Docker"]}>
+        Placeholder description of the role and what was shipped.
+      </ExperienceItem>
+      <ExperienceItem start="Jun 2025" end="Dec 2025" role="Software Engineer" org="Another Company" tags={["React.js", "Azure"]}>
+        Another placeholder entry to show the rhythm of the timeline.
+      </ExperienceItem>
+    </div>
+  </Section>
+
+  <Section title="Projects" eyebrow="ProjectCard">
+    <div class="grid gap-4 sm:grid-cols-2">
+      <ProjectCard title="Vision Astar" date="2025" href="#" tags={["Python", "Computer Vision"]}>
+        A linked card: hover it to see the arrow move.
+      </ProjectCard>
+      <ProjectCard title="EVE Astar" date="2025" tags={["Python"]}>
+        A card without a link stays static.
+      </ProjectCard>
+    </div>
+  </Section>
+
+  <Section title="Writing" eyebrow="PostCard">
+    <PostCard title="Hello, world" href="/posts/hello-world" date={new Date("2026-12-10")} description="A sample post that exercises Prose, Callout and code blocks." />
+  </Section>
+
+  <Section title="Elsewhere" eyebrow="LinkList">
+    <LinkList
+      links={[
+        { label: "GitHub", handle: "@jmartinpizarro", href: "https://github.com/jmartinpizarro" },
+        { label: "YouTube", handle: "@jmpcodev", href: "https://youtube.com/@jmpcodev" },
+        { label: "Medium", handle: "@jmartinpizarrodev", href: "https://medium.com/@jmartinpizarrodev" },
+      ]}
+    />
+  </Section>
+
+  <Section title="Primitives" eyebrow="TagList · Callout">
+    <TagList tags={["Astro", "Tailwind", "TypeScript"]} />
+    <div class="mt-8 max-w-prose space-y-4">
+      <Callout title="Note">A neutral aside.</Callout>
+      <Callout title="Heads up" tone="accent">An aside that asks for attention.</Callout>
+    </div>
+  </Section>
+</Base>
