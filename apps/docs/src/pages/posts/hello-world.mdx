@@ -5,7 +5,8 @@ description: "Why Astro components and a handful of design tokens are enough for
 date: 2026-12-10
 readingTime: 3
 ---
-import { Callout } from "@jmp/ui";
+import { Callout, Figure } from "@jmp/ui";
+import sample from "../../assets/sample.jpg";
 
 Most personal sites don't need a framework running in the browser. They need **good type**, generous space and a few components that agree with each other.
 
@@ -16,6 +17,14 @@ Every component in `@jmp/ui` renders to plain HTML. Styles come from a single th
 <Callout title="Why not React?" tone="accent">
   Nothing here is interactive. When something is, Astro can hydrate just that island.
 </Callout>
+
+<Figure src={sample} alt="A warm gradient" caption="A local image, optimized by astro:assets." credit="Generated" />
+
+<Figure src={sample} alt="A warm gradient" size="wide" caption="size=&quot;wide&quot; breaks out of the reading column." />
+
+<Figure src={sample} alt="A warm gradient" size="full">
+  <Fragment slot="caption">size="full" goes edge to edge. Captions can hold <a href="#">links</a> via the slot.</Fragment>
+</Figure>
 
 ### A code block
 

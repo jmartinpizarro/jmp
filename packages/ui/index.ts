@@ -16,3 +16,4 @@ export { default as PostHeader } from "./src/components/PostHeader.astro";
 export { default as PostCard } from "./src/components/PostCard.astro";
 export { default as Prose } from "./src/components/Prose.astro";
 export { default as Callout } from "./src/components/Callout.astro";
+export { default as Figure } from "./src/components/Figure.astro";

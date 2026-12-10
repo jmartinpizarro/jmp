@@ -62,6 +62,11 @@
     text-rendering: optimizeLegibility;
   }
 
+  /* Full-bleed figures use 100vw, which includes the scrollbar. */
+  body {
+    overflow-x: clip;
+  }
+
   ::selection {
     @apply bg-accent text-paper;
   }
