@@ -1,5 +1,5 @@
 {
-  "name": "@jmp/ui",
+  "name": "@jmartinpizarro/ui",
   "version": "1.0.0",
   "description": "Personal component library — Astro + Tailwind CSS v4",
   "type": "module",

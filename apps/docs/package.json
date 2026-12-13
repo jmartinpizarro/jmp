@@ -9,7 +9,7 @@
   },
   "dependencies": {
     "@astrojs/mdx": "^8.2.0",
-    "@jmp/ui": "*",
+    "@jmartinpizarro/ui": "*",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.0",
     "tailwindcss": "^4.3.5"

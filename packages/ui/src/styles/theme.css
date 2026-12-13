@@ -1,9 +1,9 @@
 /*
- * @jmp/ui — design tokens & base styles.
+ * @jmartinpizarro/ui — design tokens & base styles.
  *
  * Usage (in the consuming app's global CSS):
  *   @import "tailwindcss";
- *   @import "@jmp/ui/theme.css";
+ *   @import "@jmartinpizarro/ui/theme.css";
  */
 
 @import "@fontsource-variable/inter";
