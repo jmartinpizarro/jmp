@@ -30,6 +30,21 @@ import { Hero, Section, ProjectCard } from "@jmp/ui";
 
 The theme registers its own `@source`, so Tailwind picks up the library's classes automatically.
 
+## Publish
+
+Configure npm trusted publishing for `@jmp/ui` with the GitHub repository
+`jmartinpizarro/jmp` and workflow `publish.yml`. To publish a release, update
+the version in `packages/ui/package.json` and `package-lock.json`, then create
+and push a matching tag on a commit in `main`:
+
+```sh
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+The workflow builds the docs and publishes `@jmp/ui` to npm. The tag must match
+the package version exactly and point to a commit reachable from `main`.
+
 ## Tokens
 
 | Token | Use |
